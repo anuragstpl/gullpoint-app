@@ -2,7 +2,7 @@
 # Smoke test on an emulator: a night kept by the autopilot, a poorly kept night (it repeats),
 # the logbook, back to the title.
 PKG=com.anuragstpl.gullpoint
-source "$(dirname "$0")/head.sh"
+source "$(dirname "$0")/${SMOKE_HEAD:-head.sh}"
 shot 01-title
 connect
 js "JSON.stringify({banner: getComputedStyle(document.documentElement).getPropertyValue('--banner'), top: getComputedStyle(document.documentElement).getPropertyValue('--top'), text: __g.text().slice(0,60)})"
