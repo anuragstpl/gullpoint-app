@@ -28,12 +28,17 @@ const LIVE_ANDROID: Units = {
   interstitial: "ca-app-pub-8720815874378650/1576157033",
 };
 
+const LIVE_IOS: Units = {
+  banner: "ca-app-pub-8720815874378650/3303125494",
+  rewarded: "ca-app-pub-8720815874378650/9768461494",
+  interstitial: "ca-app-pub-8720815874378650/4424635475",
+};
+
 // Tauri sets TAURI_ENV_DEBUG=true for `tauri dev` and `tauri build --debug`.
 const debugBuild = import.meta.env.DEV || import.meta.env.TAURI_ENV_DEBUG === "true";
 
 export function adUnits(platform: "android" | "ios"): Units {
-  // No iOS AdMob app yet: iOS builds use Google's test units until one is set up.
-  if (platform === "ios") return TEST.ios;
+  if (platform === "ios") return debugBuild ? TEST.ios : LIVE_IOS;
   if (debugBuild || LIVE_ANDROID.banner.startsWith("__")) return TEST.android;
   return LIVE_ANDROID;
 }
